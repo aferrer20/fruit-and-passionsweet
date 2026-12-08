@@ -1,0 +1,27 @@
+
+body{margin:0;background:#ffffff}
+a{color:#B61543}a:hover{color:#832929}
+h1,h2,h3{font-weight:600;margin:0;letter-spacing:-0.02em}
+p{margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.btn{display:inline-block;padding:15px 28px;border-radius:12px;background:#B61543;color:#fff;font-weight:700;text-decoration:none;font-size:16px;border:0;cursor:pointer;font-family:inherit;text-align:center}
+.btn:hover{background:#832929;color:#fff}
+.btn2{display:inline-block;padding:13px 26px;border-radius:12px;border:1.5px solid #B61543;color:#B61543;font-weight:700;text-decoration:none;font-size:16px}
+.ph{background:#FBEDEE;border:1.5px dashed #CC5E7D;border-radius:20px;display:flex;align-items:center;justify-content:center;text-align:center;color:#832929;font-size:14px;padding:16px;box-sizing:border-box}
+.card{background:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:10px;flex:1 1 240px;min-width:0;border:1px solid #F0D9DE}
+.pill{min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid #EBCBD3;background:#fff;color:#2B1218;font-size:15px;font-weight:600;cursor:pointer;font-family:inherit}
+.pill.on{background:#B61543;border-color:#B61543;color:#fff}
+.chip{display:inline-block;padding:7px 14px;border-radius:999px;border:1px solid #EBCBD3;color:#832929;font-size:15px;font-weight:500;background:#fff}
+.eye{font-weight:700;color:#B61543;letter-spacing:3px;text-transform:uppercase;font-size:12px}
+.in{min-height:48px;border-radius:10px;border:1.5px solid #EBCBD3;padding:0 14px;font-size:16px;font-family:inherit;box-sizing:border-box;width:100%;background:#fff}
+.nav{text-decoration:none;color:#2B1218}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+img{max-width:100%}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:10}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #CC5E7D;outline-offset:2px}
+.form-note{font-weight:700;border-radius:12px;padding:14px 16px}
+.form-note.ok{background:#E9F6EE;color:#14532D}.form-note.err{background:#FBEDEE;color:#832929}
+.hp{position:absolute;left:-9999px}
+@media(max-width:700px){h1{font-size:36px!important}h2{font-size:28px!important}header nav{gap:14px!important;font-size:14px!important}section{scroll-margin-top:12px}}
