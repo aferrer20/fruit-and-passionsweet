@@ -49,6 +49,7 @@
       if (hp.value) return;
       var data = { _subject: 'New website lead: ' + formName, _template: 'table', Form: formName, Language: es ? 'Español' : 'English', Page: location.href };
       if (window.__insp) data.Inspiration = window.__insp;
+      if (window.__plan) { for (var pk in window.__plan) data[pk] = window.__plan[pk]; }
       var occ = picked(root, 'occ'), size = picked(root, 'size');
       if (occ) data.Occasion = occ;
       if (size) data.Guests = size;
@@ -108,6 +109,28 @@
     img.addEventListener('click', open);
     img.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); } });
   });
+  // cake planner: size and style from the real size chart
+  var pl = document.getElementById('planner');
+  if (pl) {
+    var single = JSON.parse(pl.dataset.single), tier = JSON.parse(pl.dataset.tier);
+    var range = document.getElementById('p-guests'), count = document.getElementById('p-count');
+    var recEl = document.getElementById('p-rec'), altEl = document.getElementById('p-alt');
+    var fit = function (list, n) { for (var i = 0; i < list.length; i++) { if (parseInt(list[i][1], 10) >= n) return list[i]; } return list[list.length - 1]; };
+    var fmt = function (o) { return o[0] + ' (' + o[1] + ' ' + pl.dataset.guests + ')'; };
+    var plan = function () {
+      var n = +range.value; count.textContent = n;
+      var s = n <= 60 ? fit(single, n) : null, t = n >= 15 ? fit(tier, n) : null;
+      var main = s || t, other = s && t ? t : null;
+      recEl.textContent = pl.dataset.rec + ': ' + fmt(main);
+      altEl.textContent = other ? pl.dataset.alt + ': ' + fmt(other) : '';
+      var st = pl.querySelector('.pill.on[data-group="p-style"]'), oc = pl.querySelector('.pill.on[data-group="p-occ"]');
+      document.querySelectorAll('img[data-style]').forEach(function (im) { im.hidden = im.dataset.style !== st.dataset.val; });
+      window.__plan = { Occasion: oc.textContent.trim(), Guests: String(n), 'Recommended size': main[0], Style: st.textContent.trim() };
+    };
+    range.addEventListener('input', plan);
+    pl.querySelectorAll('.pill').forEach(function (b) { b.addEventListener('click', function () { setTimeout(plan, 0); }); });
+    plan();
+  }
   // one gentle quote prompt per visit
   var nudge = document.querySelector('.nudge');
   if (nudge) {
