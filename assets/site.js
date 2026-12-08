@@ -4,12 +4,12 @@
   var es = document.documentElement.lang === 'es';
   var T = es ? {
     sending: 'Enviando...', ok: '¡Gracias! Yohanna te escribirá pronto con tu cotización, normalmente en 48 horas.',
-    err: 'No pudimos enviar tu solicitud. Escríbenos por Instagram @fruit.andpassion o llama al (813) 516-6605.',
+    err: 'Nuestro formulario tiene un problema en este momento, pero tu solicitud no se pierde.',
     need: 'Por favor escribe tu nombre y un celular o correo para poder responderte.',
     sum: function (o, s) { return 'Pastel para ' + o.toLowerCase() + ', ' + s.toLowerCase() + ' invitados'; }
   } : {
     sending: 'Sending...', ok: 'Thank you! Yohanna will message you soon with your quote, usually within 48 hours.',
-    err: 'We could not send your request. Message us on Instagram @fruit.andpassion or call (813) 516-6605.',
+    err: 'Our form is having trouble right now, but your request is not lost.',
     need: 'Please add your name and a mobile number or email so we can reply.',
     sum: function (o, s) { return o + ' cake for ' + s.toLowerCase() + ' guests'; }
   };
@@ -39,6 +39,20 @@
     if (!n) { n = document.createElement('p'); n.className = 'form-note'; n.setAttribute('role', 'status'); root.appendChild(n); }
     n.className = 'form-note ' + cls; n.textContent = text;
   }
+  // if the form service is unreachable, hand the visitor their request ready to send another way
+  function fallback(root, data) {
+    var lines = [es ? 'Hola Fruit & Passion, quiero cotizar:' : 'Hi Fruit & Passion, I would like a quote:'];
+    Object.keys(data).forEach(function (k) { if (k.charAt(0) !== '_' && k !== 'Page' && k !== 'Language' && data[k]) lines.push(k + ': ' + data[k]); });
+    var msg = encodeURIComponent(lines.join('\n'));
+    var box = root.querySelector('.fb'); if (box) box.remove();
+    box = document.createElement('div'); box.className = 'fb';
+    var p = document.createElement('p'); p.textContent = es ? 'Tu solicitud está lista. Envíala con un toque:' : 'Your request is ready. Send it with one tap:'; box.appendChild(p);
+    [[es ? 'Enviar por WhatsApp' : 'Send by WhatsApp', 'https://wa.me/18135166605?text=' + msg, 'btn'],
+     [es ? 'Enviar por mensaje de texto' : 'Send by text message', 'sms:+18135166605?&body=' + msg, 'btn2'],
+     [es ? 'Enviar por correo' : 'Send by email', 'mailto:sales@fruitandpassionsweet.com?subject=' + encodeURIComponent(es ? 'Solicitud de cotización' : 'Quote request') + '&body=' + msg, 'btn2']
+    ].forEach(function (b) { var a = document.createElement('a'); a.className = b[2]; a.href = b[1]; a.textContent = b[0]; a.rel = 'noopener'; box.appendChild(a); });
+    root.appendChild(box);
+  }
   function wire(root, formName) {
     var btn = root.querySelector('button.btn');
     if (!btn) return;
@@ -60,10 +74,11 @@
       });
       if (filled < 2) { note(root, 'err', T.need); return; }
       var label = btn.textContent; btn.disabled = true; btn.textContent = T.sending;
-      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      var ctl = window.AbortController ? new AbortController() : null; if (ctl) setTimeout(function () { ctl.abort(); }, 9000);
+      fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data), signal: ctl ? ctl.signal : undefined })
         .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
         .then(function () { note(root, 'ok', T.ok); btn.textContent = label; root.querySelectorAll('input:not(.hp)').forEach(function (i) { i.value = ''; }); })
-        .catch(function () { note(root, 'err', T.err); btn.textContent = label; })
+        .catch(function () { note(root, 'err', T.err); btn.textContent = label; fallback(root, data); })
         .finally(function () { btn.disabled = false; });
     });
   }
