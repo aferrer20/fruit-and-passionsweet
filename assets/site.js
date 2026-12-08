@@ -6,12 +6,12 @@
     sending: 'Enviando...', ok: '¡Gracias! Yohanna te escribirá pronto con tu cotización, normalmente en 48 horas.',
     err: 'Nuestro formulario tiene un problema en este momento, pero tu solicitud no se pierde.',
     need: 'Por favor escribe tu nombre y un celular o correo para poder responderte.',
-    sum: function (o, s) { return 'Pastel para ' + o.toLowerCase() + ', ' + s.toLowerCase() + ' invitados'; }
+    sum: function (o, s, mini) { return mini ? 'Mini pastel para dos, ' + o.toLowerCase() : 'Pastel para ' + o.toLowerCase() + ', ' + s.toLowerCase() + ' invitados'; }
   } : {
     sending: 'Sending...', ok: 'Thank you! Yohanna will message you soon with your quote, usually within 48 hours.',
     err: 'Our form is having trouble right now, but your request is not lost.',
     need: 'Please add your name and a mobile number or email so we can reply.',
-    sum: function (o, s) { return o + ' cake for ' + s.toLowerCase() + ' guests'; }
+    sum: function (o, s, mini) { return mini ? o + ' mini cake for two' : o + ' cake for ' + s.toLowerCase() + ' guests'; }
   };
 
   function picked(root, group) {
@@ -20,7 +20,7 @@
   }
   function refresh(root) {
     var out = root.querySelector('[data-summary]');
-    if (out) out.textContent = T.sum(picked(root, 'occ'), picked(root, 'size'));
+    if (out) out.textContent = T.sum(picked(root, 'occ'), picked(root, 'size'), !!root.querySelector('.pill.on[data-mini]'));
   }
   document.querySelectorAll('.pill').forEach(function (btn) {
     btn.addEventListener('click', function () {
@@ -127,14 +127,15 @@
   // cake planner: size and style from the real size chart
   var pl = document.getElementById('planner');
   if (pl) {
-    var single = JSON.parse(pl.dataset.single), tier = JSON.parse(pl.dataset.tier);
+    var single = JSON.parse(pl.dataset.single).filter(function (o) { return parseInt(o[1], 10) >= 6; }), tier = JSON.parse(pl.dataset.tier);
     var range = document.getElementById('p-guests'), count = document.getElementById('p-count');
     var recEl = document.getElementById('p-rec'), altEl = document.getElementById('p-alt');
     var fit = function (list, n) { for (var i = 0; i < list.length; i++) { if (parseInt(list[i][1], 10) >= n) return list[i]; } return list[list.length - 1]; };
     var fmt = function (o) { return o[0] + ' (' + o[1] + ' ' + pl.dataset.guests + ')'; };
     var plan = function () {
-      var n = +range.value; count.textContent = n;
-      var s = n <= 60 ? fit(single, n) : null, t = n >= 15 ? fit(tier, n) : null;
+      var n = +range.value || 2; count.textContent = n;
+      var mini = n <= 2;
+      var s = mini ? [pl.dataset.mini, 2] : (n <= 60 ? fit(single, n) : null), t = n >= 15 ? fit(tier, n) : null;
       var main = s || t, other = s && t ? t : null;
       recEl.textContent = pl.dataset.rec + ': ' + fmt(main);
       altEl.textContent = other ? pl.dataset.alt + ': ' + fmt(other) : '';
