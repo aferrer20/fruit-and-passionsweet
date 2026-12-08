@@ -17,11 +17,20 @@ p{margin:0}
 .nav{text-decoration:none;color:#2B1218}
 
 *{box-sizing:border-box}
+body{font-family:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',sans-serif}
 html{scroll-behavior:smooth}
 img{max-width:100%}
-.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:10}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:10px 14px;border-radius:8px;z-index:30}
 button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #CC5E7D;outline-offset:2px}
+.nav[aria-current="page"]{color:#B61543}
 .form-note{font-weight:700;border-radius:12px;padding:14px 16px}
 .form-note.ok{background:#E9F6EE;color:#14532D}.form-note.err{background:#FBEDEE;color:#832929}
 .hp{position:absolute;left:-9999px}
-@media(max-width:700px){h1{font-size:36px!important}h2{font-size:28px!important}header nav{gap:14px!important;font-size:14px!important}section{scroll-margin-top:12px}}
+.mcta{display:none}
+@media(max-width:760px){h1{font-size:36px!important}h2{font-size:28px!important}
+header nav{flex-wrap:nowrap!important;overflow-x:auto;white-space:nowrap;width:100%;gap:16px!important;padding-bottom:4px}
+header nav .btn{display:none}
+.mcta{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:20;background:#fff;border-top:1px solid #F0D9DE;padding:8px;gap:8px}
+.mcta a{flex:1;text-align:center;padding:13px 6px;border-radius:10px;font-weight:700;text-decoration:none;border:1.5px solid #B61543;color:#B61543;font-size:15px}
+.mcta a.p{background:#B61543;color:#fff}
+body{padding-bottom:76px}}

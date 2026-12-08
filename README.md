@@ -1,10 +1,11 @@
 # Fruit & Passion Sweet Confections website
 
-Static site: English and Spanish homepages plus SEO landing pages for children's birthday cakes and gender reveal cakes.
+Static bilingual site (English and Spanish), 18 pages: homepages plus landing pages for children's birthday cakes, gender reveal, weddings, quinceañeras, first birthdays, baby showers, mini desserts and surprise breakfasts.
 
-- `index.html`, `es/`, `childrens-birthday-cakes-tampa/`, `gender-reveal-cakes-tampa/`: pages
+- `index.html` and folders: English pages. `es/`: Spanish pages. Each page links to its twin with hreflang.
 - `assets/site.css`, `assets/site.js`: styles, quote builder and lead forms
-- `images/wp/`: photos copied from the current WordPress site by the "Fetch photos" workflow
+- `images/`: photos (`wp/` copied from the previous WordPress site, `weddings/`, `quinceanera/`)
+- `sitemap.xml`, `robots.txt`: search engine files
 - Lead forms email sales@fruitandpassionsweet.com through FormSubmit
 
 The preview build is marked `noindex` and `robots.txt` blocks crawlers until launch.
